@@ -1,0 +1,604 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px '.AppleSystemUIFontMonospaced'; color: #12151c; color: rgba(18, 21, 28, 0.8); -webkit-text-stroke: rgba(18, 21, 28, 0.8); background-color: #e4e8ef; background-color: rgba(228, 232, 239, 0.2)}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px '.AppleSystemUIFontMonospaced'; color: #12151c; color: rgba(18, 21, 28, 0.8); -webkit-text-stroke: rgba(18, 21, 28, 0.8); background-color: #e4e8ef; background-color: rgba(228, 232, 239, 0.2); min-height: 15.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Dan's Barber Shop&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tailwind.config = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>theme: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>extend: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>colors: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>primary: '#111111',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>secondary: '#2A2A2A',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>accent: '#D4AF37',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fontFamily: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>heading: ['Fraunces', 'sans-serif'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>body: ['Inter', 'sans-serif'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html { scroll-behavior: smooth; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body { font-family: 'Inter', sans-serif; color: #1C1917; background: #FAFAF9; margin: 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>h1, h2, h3, h4, h5, h6 { font-family: 'Fraunces', sans-serif; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animate-on-scroll { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Layout guard: force all top-level elements to stack vertically */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body &gt; header, body &gt; section, body &gt; footer, body &gt; nav,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>#lp-root &gt; header, #lp-root &gt; section, #lp-root &gt; footer, #lp-root &gt; nav {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: block !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100% !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>float: none !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>#lp-root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100% !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow-x: hidden !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body style="display:block; width:100%; margin:0; padding:0;"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="lp-root"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;header class="fixed top-0 left-0 right-0 z-50 bg-[#111111]/95 backdrop-blur-xl border-b border-[#2A2A2A] transition-all duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="max-w-6xl mx-auto px-6 sm:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="flex items-center justify-between h-20"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Logo --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a href="#" class="flex items-center gap-2 group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="scissors" class="w-6 h-6 text-[#D4AF37] group-hover:-rotate-12 transition-transform duration-300"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-xl md:text-2xl font-bold text-[#FAFAF9] tracking-wide" style="font-family: 'Fraunces', serif;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>DAN'S &lt;span class="text-[#D4AF37]"&gt;BARBER SHOP&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Desktop Nav --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;nav class="hidden md:flex items-center gap-8" style="font-family: 'Inter', sans-serif;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="#services" class="text-sm font-medium text-gray-300 hover:text-[#D4AF37] transition-colors uppercase tracking-widest"&gt;Services&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="#about" class="text-sm font-medium text-gray-300 hover:text-[#D4AF37] transition-colors uppercase tracking-widest"&gt;The Parlor&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="#gallery" class="text-sm font-medium text-gray-300 hover:text-[#D4AF37] transition-colors uppercase tracking-widest"&gt;Gallery&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="#testimonials" class="text-sm font-medium text-gray-300 hover:text-[#D4AF37] transition-colors uppercase tracking-widest"&gt;Reviews&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="#contact" class="px-6 py-2.5 bg-[#D4AF37] text-[#111111] text-sm font-bold uppercase tracking-widest hover:bg-[#FAFAF9] transition-colors duration-300"&gt;Book Now&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Mobile Menu Button --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-300 hover:text-[#D4AF37] transition-colors" aria-label="Toggle menu"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="menu" class="w-7 h-7"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- Mobile Nav --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="mobile-menu" class="hidden md:hidden bg-[#111111] border-b border-[#2A2A2A]" style="font-family: 'Inter', sans-serif;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="px-6 py-4 flex flex-col gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a href="#services" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-[#D4AF37] text-lg py-2 uppercase tracking-widest"&gt;Services&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a href="#about" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-[#D4AF37] text-lg py-2 uppercase tracking-widest"&gt;The Parlor&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a href="#gallery" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-[#D4AF37] text-lg py-2 uppercase tracking-widest"&gt;Gallery&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a href="#testimonials" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-[#D4AF37] text-lg py-2 uppercase tracking-widest"&gt;Reviews&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a href="#contact" onclick="toggleMobileMenu()" class="inline-block mt-2 px-6 py-3 bg-[#D4AF37] text-[#111111] font-bold text-center uppercase tracking-widest"&gt;Book Appointment&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function toggleMobileMenu() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const menu = document.getElementById('mobile-menu');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>menu.classList.toggle('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;section id="hero" class="relative min-h-[95vh] flex items-center pt-20 bg-[#111111] overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- Background Image &amp; Overlays --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="absolute inset-0 z-0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;img<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>src="https://placehold.co/1920x1080?text=Master+Barber+Performing+A+Hot+Towel+Shave+In+A+Classic+Kansas+City+Parlor"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>alt="Master barber performing a precise hot towel shave in the vintage-modern Dan's Barber Shop on Wyandotte St"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>class="w-full h-full object-cover object-center opacity-40 scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Gradient Overlays for Depth --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/90 to-transparent"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-[#111111]/50"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- Content Container --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 w-full py-20 md:py-32"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-3xl"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Trust Badge --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="inline-flex items-center gap-3 px-4 py-2 bg-[#2A2A2A]/80 backdrop-blur-sm border border-[#D4AF37]/30 mb-8 transform -translate-y-4 opacity-0 animate-[fadeInDown_0.8s_ease-out_forwards]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-sm font-medium text-[#FAFAF9]" style="font-family: 'Inter', sans-serif;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>5.0 Rating from &lt;span class="text-[#D4AF37] font-bold"&gt;44+ Kansas City Locals&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Headline --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-[#FAFAF9] mb-6 leading-[1.1] transform -translate-y-4 opacity-0 animate-[fadeInDown_0.8s_ease-out_0.2s_forwards]" style="font-family: 'Fraunces', serif;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>Classic Craftsmanship.&lt;br/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-[#e6c865]"&gt;Modern Precision.&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Subtitle --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed transform -translate-y-4 opacity-0 animate-[fadeInDown_0.8s_ease-out_0.4s_forwards]" style="font-family: 'Inter', sans-serif;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>Experience the heritage of proper grooming at 1901 Wyandotte St. From flawless fades to traditional hot towel shaves, we deliver unmatched style tailored for the modern gentleman.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- CTAs --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col sm:flex-row gap-4 transform -translate-y-4 opacity-0 animate-[fadeInDown_0.8s_ease-out_0.6s_forwards]" style="font-family: 'Inter', sans-serif;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="#contact" class="group relative inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#D4AF37] text-[#111111] font-bold uppercase tracking-widest overflow-hidden transition-all hover:scale-105"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="absolute inset-0 w-full h-full bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="relative"&gt;Book Appointment&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="arrow-right" class="relative w-5 h-5 group-hover:translate-x-1 transition-transform"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="#services" class="inline-flex items-center justify-center gap-2 px-8 py-4 border border-[#D4AF37] text-[#D4AF37] font-bold uppercase tracking-widest hover:bg-[#D4AF37] hover:text-[#111111] transition-all duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>View Services</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Quick Info --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="mt-16 flex flex-col sm:flex-row gap-8 pt-8 border-t border-[#2A2A2A] transform opacity-0 animate-[fadeIn_1s_ease-out_1s_forwards]" style="font-family: 'Inter', sans-serif;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-3 text-gray-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="map-pin" class="w-5 h-5 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="text-sm"&gt;1901 Wyandotte St, KC&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-3 text-gray-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="phone" class="w-5 h-5 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="text-sm"&gt;+1 970-409-7797&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes fadeInDown {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>to {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>opacity: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>transform: translateY(0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes fadeIn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>to {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>opacity: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;section id="stats" class="py-16 bg-[#111111] border-b border-[#2A2A2A]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="max-w-6xl mx-auto px-6 sm:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center divide-x-0 md:divide-x divide-[#2A2A2A]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="animate-on-scroll flex flex-col items-center justify-center space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex space-x-1 text-[#D4AF37] mb-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-5 h-5 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-5 h-5 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-5 h-5 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-5 h-5 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="star" class="w-5 h-5 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-4xl md:text-5xl font-['Fraunces'] text-[#FAFAF9] font-bold"&gt;5.0&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-sm font-['Inter'] text-[#FAFAF9]/70 uppercase tracking-widest"&gt;Google Rating&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="animate-on-scroll flex flex-col items-center justify-center space-y-2" style="transition-delay: 100ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="message-square-quote" class="w-8 h-8 text-[#D4AF37] mb-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-4xl md:text-5xl font-['Fraunces'] text-[#FAFAF9] font-bold"&gt;44+&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-sm font-['Inter'] text-[#FAFAF9]/70 uppercase tracking-widest"&gt;Verified Reviews&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="animate-on-scroll flex flex-col items-center justify-center space-y-2" style="transition-delay: 200ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="map-pin" class="w-8 h-8 text-[#D4AF37] mb-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-4xl md:text-5xl font-['Fraunces'] text-[#FAFAF9] font-bold"&gt;1901&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-sm font-['Inter'] text-[#FAFAF9]/70 uppercase tracking-widest"&gt;Wyandotte St&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="animate-on-scroll flex flex-col items-center justify-center space-y-2" style="transition-delay: 300ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="award" class="w-8 h-8 text-[#D4AF37] mb-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-4xl md:text-5xl font-['Fraunces'] text-[#FAFAF9] font-bold"&gt;Est.&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="text-sm font-['Inter'] text-[#FAFAF9]/70 uppercase tracking-widest"&gt;Kansas City&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;section id="services" class="py-20 md:py-32 bg-[#FAFAF9]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="max-w-6xl mx-auto px-6 sm:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="text-center max-w-3xl mx-auto mb-16 md:mb-24 animate-on-scroll"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 class="text-sm font-['Inter'] text-[#D4AF37] uppercase tracking-[0.2em] font-semibold mb-4"&gt;Our Craft&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3 class="text-4xl md:text-5xl font-['Fraunces'] text-[#1C1917] mb-6"&gt;Premium Grooming Services&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="text-lg font-['Inter'] text-[#1C1917]/70 leading-relaxed"&gt;Experience the highest standard of men's grooming in Kansas City. Every service includes a consultation, precision execution, and a complimentary beverage.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="grid md:grid-cols-3 gap-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="group bg-white p-8 border border-[#2A2A2A]/10 hover:border-[#D4AF37] transition-colors duration-300 relative overflow-hidden animate-on-scroll"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-0 left-0 w-full h-1 bg-[#D4AF37] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="w-14 h-14 bg-[#111111] rounded-none flex items-center justify-center mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="scissors" class="w-6 h-6 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h4 class="text-2xl font-['Fraunces'] text-[#1C1917] mb-3"&gt;Classic Haircut&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-[#1C1917]/70 font-['Inter'] leading-relaxed mb-6"&gt;Precision cutting tailored to your head shape and style preference. Finished with a straight razor neck shave and styling.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between mt-auto pt-6 border-t border-[#2A2A2A]/10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="text-sm font-['Inter'] uppercase tracking-wider text-[#1C1917]/60"&gt;45 Mins&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;a href="#contact" class="text-[#111111] font-semibold flex items-center group-hover:text-[#D4AF37] transition-colors"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Book &lt;i data-lucide="arrow-right" class="w-4 h-4 ml-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="group bg-white p-8 border border-[#2A2A2A]/10 hover:border-[#D4AF37] transition-colors duration-300 relative overflow-hidden animate-on-scroll" style="transition-delay: 100ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-0 left-0 w-full h-1 bg-[#D4AF37] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="w-14 h-14 bg-[#111111] rounded-none flex items-center justify-center mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="droplets" class="w-6 h-6 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h4 class="text-2xl font-['Fraunces'] text-[#1C1917] mb-3"&gt;Hot Towel Shave&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-[#1C1917]/70 font-['Inter'] leading-relaxed mb-6"&gt;The ultimate relaxation. Hot towels, warm lather, and a meticulous straight razor shave for the closest, smoothest finish.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between mt-auto pt-6 border-t border-[#2A2A2A]/10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="text-sm font-['Inter'] uppercase tracking-wider text-[#1C1917]/60"&gt;30 Mins&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;a href="#contact" class="text-[#111111] font-semibold flex items-center group-hover:text-[#D4AF37] transition-colors"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Book &lt;i data-lucide="arrow-right" class="w-4 h-4 ml-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="group bg-white p-8 border border-[#2A2A2A]/10 hover:border-[#D4AF37] transition-colors duration-300 relative overflow-hidden animate-on-scroll" style="transition-delay: 200ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-0 left-0 w-full h-1 bg-[#D4AF37] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="w-14 h-14 bg-[#111111] rounded-none flex items-center justify-center mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="circle-dashed" class="w-6 h-6 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h4 class="text-2xl font-['Fraunces'] text-[#1C1917] mb-3"&gt;Beard Sculpting&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-[#1C1917]/70 font-['Inter'] leading-relaxed mb-6"&gt;Expert shaping, trimming, and line-up to keep your beard looking sharp. Includes conditioning oils and a hot towel finish.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between mt-auto pt-6 border-t border-[#2A2A2A]/10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="text-sm font-['Inter'] uppercase tracking-wider text-[#1C1917]/60"&gt;30 Mins&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;a href="#contact" class="text-[#111111] font-semibold flex items-center group-hover:text-[#D4AF37] transition-colors"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Book &lt;i data-lucide="arrow-right" class="w-4 h-4 ml-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;section id="about" class="py-20 md:py-32 bg-white"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="max-w-6xl mx-auto px-6 sm:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="grid lg:grid-cols-2 gap-16 items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="relative animate-on-scroll"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="absolute inset-0 bg-[#D4AF37] translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6 z-0"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;img src="https://placehold.co/800x1000/2A2A2A/D4AF37?text=Master+Barber+at+work+in+a+vintage+Kansas+City+barbershop" alt="Master barber at work in a vintage Kansas City barbershop" class="relative z-10 w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="animate-on-scroll" style="transition-delay: 200ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-sm font-['Inter'] text-[#D4AF37] uppercase tracking-[0.2em] font-semibold mb-4"&gt;The Parlor&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-4xl md:text-5xl font-['Fraunces'] text-[#1C1917] mb-6 leading-tight"&gt;Tradition Meets Modern Mastery&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-6 text-lg font-['Inter'] text-[#1C1917]/70 leading-relaxed"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;Located in the heart of Kansas City at 1901 Wyandotte St, Dan's Barber Shop and Shave Parlor is more than just a place to get a haircut. It's a sanctuary for men who appreciate the finer details of traditional grooming.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;We've built our reputation on a foundation of uncompromising quality, earning a flawless 5-star rating from our loyal patrons. Our master barbers combine time-honored techniques with contemporary styling to deliver results that command respect.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;From the moment you sink into our vintage leather chairs, you'll experience a level of service that harkens back to the golden age of barbering—complete with hot lather, sharp blades, and great conversation.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="mt-10 flex flex-col sm:flex-row gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;a href="#contact" class="inline-flex items-center justify-center px-8 py-4 bg-[#111111] text-[#FAFAF9] font-['Inter'] uppercase tracking-wider text-sm hover:bg-[#D4AF37] hover:text-[#111111] transition-colors duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Book Your Chair</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center space-x-4 px-4 py-2 border-l-2 border-[#D4AF37]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="phone" class="w-5 h-5 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;p class="text-xs font-['Inter'] uppercase tracking-wider text-[#1C1917]/60"&gt;Call the Shop&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;p class="font-['Inter'] text-[#111111] font-semibold"&gt;+1 970-409-7797&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;section id="gallery" class="py-20 md:py-32 bg-[#111111]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="max-w-6xl mx-auto px-6 sm:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="flex flex-col md:flex-row md:items-end justify-between mb-16 animate-on-scroll"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="max-w-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-sm font-['Inter'] text-[#D4AF37] uppercase tracking-[0.2em] font-semibold mb-4"&gt;The Vibe&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-4xl md:text-5xl font-['Fraunces'] text-[#FAFAF9]"&gt;Inside The Parlor&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="animate-on-scroll"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="relative group overflow-hidden bg-[#2A2A2A] aspect-[3/4]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;img src="https://placehold.co/600x800/111111/D4AF37?text=Close+up+of+premium+straight+razor+and+clippers+on+leather+mat" alt="Premium straight razor, clippers, and barber tools at Dan's Barber Shop" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent opacity-60"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="animate-on-scroll md:mt-12" style="transition-delay: 100ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="relative group overflow-hidden bg-[#2A2A2A] aspect-[4/5]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;img src="https://placehold.co/800x1000/111111/D4AF37?text=Wide+shot+of+classic+barbershop+interior+with+leather+chairs+and+mirrors" alt="Classic vintage barbershop interior with premium leather chairs at Wyandotte St" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent opacity-60"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="animate-on-scroll md:mt-24" style="transition-delay: 200ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="relative group overflow-hidden bg-[#2A2A2A] aspect-[3/4]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;img src="https://placehold.co/600x800/111111/D4AF37?text=Side+profile+of+a+gentleman+with+a+sharp+pompadour+and+beard+trim" alt="Gentleman with a fresh pompadour haircut and clean beard trim" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent opacity-60"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;section id="testimonials" class="py-20 md:py-32 bg-[#FAFAF9]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="max-w-6xl mx-auto px-6 sm:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="text-center max-w-3xl mx-auto mb-16 md:mb-24 animate-on-scroll"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="flex justify-center space-x-1 text-[#D4AF37] mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="star" class="w-6 h-6 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="star" class="w-6 h-6 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="star" class="w-6 h-6 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="star" class="w-6 h-6 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="star" class="w-6 h-6 fill-current"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 class="text-4xl md:text-5xl font-['Fraunces'] text-[#1C1917] mb-6"&gt;Word on the Street&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="text-lg font-['Inter'] text-[#1C1917]/70"&gt;Don't just take our word for it. Read what the gentlemen of Kansas City have to say about their experience at Dan's.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="grid md:grid-cols-3 gap-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white p-8 md:p-10 border border-[#2A2A2A]/10 relative animate-on-scroll"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="quote" class="absolute top-8 right-8 w-12 h-12 text-[#D4AF37]/20"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-[#1C1917] font-['Inter'] leading-relaxed mb-8 relative z-10"&gt;"Best barber shop in Kansas City, hands down. The attention to detail is unmatched, and the hot towel shave is an absolute must. The vibe on Wyandotte is classic and welcoming."&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="w-12 h-12 bg-[#2A2A2A] rounded-full flex items-center justify-center text-[#D4AF37] font-['Fraunces'] text-xl"&gt;M&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="ml-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h4 class="font-['Fraunces'] text-[#1C1917] text-lg"&gt;Michael T.&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="text-xs font-['Inter'] text-[#1C1917]/50 uppercase tracking-wider"&gt;Local Guide&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white p-8 md:p-10 border border-[#2A2A2A]/10 relative animate-on-scroll" style="transition-delay: 100ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="quote" class="absolute top-8 right-8 w-12 h-12 text-[#D4AF37]/20"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-[#1C1917] font-['Inter'] leading-relaxed mb-8 relative z-10"&gt;"I've been looking for a consistent barber since moving here. Found Dan's and I'm never going anywhere else. Great conversation, perfect fade, and a true professional atmosphere."&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="w-12 h-12 bg-[#2A2A2A] rounded-full flex items-center justify-center text-[#D4AF37] font-['Fraunces'] text-xl"&gt;J&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="ml-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h4 class="font-['Fraunces'] text-[#1C1917] text-lg"&gt;James R.&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="text-xs font-['Inter'] text-[#1C1917]/50 uppercase tracking-wider"&gt;Verified Customer&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white p-8 md:p-10 border border-[#2A2A2A]/10 relative animate-on-scroll" style="transition-delay: 200ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="quote" class="absolute top-8 right-8 w-12 h-12 text-[#D4AF37]/20"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-[#1C1917] font-['Inter'] leading-relaxed mb-8 relative z-10"&gt;"The beard sculpting service is next level. They took their time, lined everything up perfectly, and used high-quality products. Worth every penny. Highly recommend booking ahead."&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="w-12 h-12 bg-[#2A2A2A] rounded-full flex items-center justify-center text-[#D4AF37] font-['Fraunces'] text-xl"&gt;D&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="ml-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h4 class="font-['Fraunces'] text-[#1C1917] text-lg"&gt;David S.&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="text-xs font-['Inter'] text-[#1C1917]/50 uppercase tracking-wider"&gt;Verified Customer&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;section id="contact" class="relative py-24 md:py-32 bg-[#111111] overflow-hidden text-white font-['Inter']"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Decorative blurred orb --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/10 rounded-full blur-[120px] pointer-events-none"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-6xl mx-auto px-6 sm:px-8 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Info Column --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="animate-on-scroll"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-4xl md:text-5xl lg:text-6xl font-['Fraunces'] font-bold mb-6 text-white leading-tight"&gt;Secure Your &lt;span class="text-[#D4AF37] italic font-normal"&gt;Chair.&lt;/span&gt;&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg text-white/70 leading-relaxed"&gt;Whether you need a sharp fade, a classic hot towel shave, or just want to talk shop, we're ready for you at our Kansas City parlor.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-8 animate-on-scroll" style="transition-delay: 100ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-start gap-5 group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-[#D4AF37]/50 group-hover:bg-[#D4AF37]/10 transition-all duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="map-pin" class="w-6 h-6 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-sm uppercase tracking-widest text-[#D4AF37] mb-2 font-bold"&gt;Location&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-white/80 text-lg"&gt;1901 Wyandotte St&lt;br&gt;Kansas City, MO 64108&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-start gap-5 group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-[#D4AF37]/50 group-hover:bg-[#D4AF37]/10 transition-all duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="phone" class="w-6 h-6 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-sm uppercase tracking-widest text-[#D4AF37] mb-2 font-bold"&gt;Call the Parlor&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-white/80 text-lg"&gt;+1 970-409-7797&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-start gap-5 group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-[#D4AF37]/50 group-hover:bg-[#D4AF37]/10 transition-all duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="clock" class="w-6 h-6 text-[#D4AF37]"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-sm uppercase tracking-widest text-[#D4AF37] mb-2 font-bold"&gt;Operating Hours&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;ul class="text-white/80 space-y-1 text-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;li class="flex justify-between gap-8"&gt;&lt;span&gt;Tuesday - Friday&lt;/span&gt; &lt;span&gt;9:00 AM - 7:00 PM&lt;/span&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;li class="flex justify-between gap-8"&gt;&lt;span&gt;Saturday&lt;/span&gt; &lt;span&gt;8:00 AM - 4:00 PM&lt;/span&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;li class="flex justify-between gap-8 text-white/50"&gt;&lt;span&gt;Sunday - Monday&lt;/span&gt; &lt;span&gt;Closed&lt;/span&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Form Column --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white/5 backdrop-blur-2xl border border-white/10 p-8 md:p-10 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.5)] relative animate-on-scroll" style="transition-delay: 200ms;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-2xl pointer-events-none"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;form id="contact-form" class="space-y-6 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;label for="name" class="block text-sm font-medium text-white/80 mb-2 tracking-wide"&gt;NAME&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="name" name="name" required class="w-full px-5 py-4 bg-[#2A2A2A]/60 border border-white/10 rounded-lg text-white placeholder-white/30 focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent transition-all outline-none shadow-inner" placeholder="John Doe"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;label for="email" class="block text-sm font-medium text-white/80 mb-2 tracking-wide"&gt;EMAIL&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;input type="email" id="email" name="email" required class="w-full px-5 py-4 bg-[#2A2A2A]/60 border border-white/10 rounded-lg text-white placeholder-white/30 focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent transition-all outline-none shadow-inner" placeholder="john@example.com"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;label for="message" class="block text-sm font-medium text-white/80 mb-2 tracking-wide"&gt;MESSAGE&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;textarea id="message" name="message" rows="4" required class="w-full px-5 py-4 bg-[#2A2A2A]/60 border border-white/10 rounded-lg text-white placeholder-white/30 focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent transition-all outline-none resize-none shadow-inner" placeholder="Request a specific barber, ask about a service, or just say hello..."&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button type="submit" id="submit-btn" class="w-full py-4 mt-2 bg-[#D4AF37] text-[#111111] font-bold uppercase tracking-[0.2em] text-sm rounded-lg hover:bg-white hover:-translate-y-1 transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"&gt;Send Message&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p id="form-status" class="text-sm text-center mt-4 h-5 font-medium"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;footer class="bg-[#111111] pt-24 pb-12 border-t border-white/10 text-white/60 font-['Inter'] relative overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Subtle background pattern --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="absolute inset-0 opacity-[0.02] pointer-events-none" style="background-image: radial-gradient(#D4AF37 1px, transparent 1px); background-size: 32px 32px;"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-6xl mx-auto px-6 sm:px-8 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-20"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Brand --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="lg:col-span-5 pr-0 lg:pr-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-3xl font-['Fraunces'] font-bold text-white mb-2 tracking-wide uppercase"&gt;Dan's Barber Shop&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-[#D4AF37] text-xl font-['Fraunces'] italic mb-6"&gt;&amp; Shave Parlor&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="mb-8 leading-relaxed text-lg"&gt;Premium grooming, classic techniques, and an unmatched atmosphere in the heart of Kansas City. Where traditions meet modern masculine style.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#111111] hover:-translate-y-1 transition-all duration-300 shadow-lg" aria-label="Facebook"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/&gt;&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#111111] hover:-translate-y-1 transition-all duration-300 shadow-lg" aria-label="Twitter"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/&gt;&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Links --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="lg:col-span-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h4 class="text-white font-bold uppercase tracking-[0.15em] text-sm mb-8 flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="w-8 h-[1px] bg-[#D4AF37]"&gt;&lt;/span&gt; Explore</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;ul class="space-y-4 text-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="#hero" class="hover:text-[#D4AF37] hover:translate-x-2 transition-all duration-300 inline-block"&gt;Home&lt;/a&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="#services" class="hover:text-[#D4AF37] hover:translate-x-2 transition-all duration-300 inline-block"&gt;Services &amp; Pricing&lt;/a&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="#about" class="hover:text-[#D4AF37] hover:translate-x-2 transition-all duration-300 inline-block"&gt;Our Story&lt;/a&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="#gallery" class="hover:text-[#D4AF37] hover:translate-x-2 transition-all duration-300 inline-block"&gt;The Parlor Gallery&lt;/a&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;a href="#testimonials" class="hover:text-[#D4AF37] hover:translate-x-2 transition-all duration-300 inline-block"&gt;Client Reviews&lt;/a&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Contact --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="lg:col-span-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h4 class="text-white font-bold uppercase tracking-[0.15em] text-sm mb-8 flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="w-8 h-[1px] bg-[#D4AF37]"&gt;&lt;/span&gt; Visit Us</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;ul class="space-y-6 text-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li class="flex items-start gap-4 group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="map-pin" class="w-6 h-6 text-[#D4AF37] shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span&gt;1901 Wyandotte St&lt;br&gt;Kansas City, MO 64108&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li class="flex items-center gap-4 group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="phone" class="w-6 h-6 text-[#D4AF37] shrink-0 group-hover:scale-110 transition-transform duration-300"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span&gt;+1 970-409-7797&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li class="flex items-center gap-4 group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="star" class="w-6 h-6 text-[#D4AF37] shrink-0 group-hover:scale-110 transition-transform duration-300"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span&gt;5.0 ⭐ from 44 Google Reviews&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p&gt;&amp;copy; &lt;script&gt;document.write(new Date().getFullYear())&lt;/script&gt; Dan's Barber Shop &amp; Shave Parlor. All rights reserved.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="hover:text-[#D4AF37] transition-colors duration-300"&gt;Privacy Policy&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="hover:text-[#D4AF37] transition-colors duration-300"&gt;Terms of Service&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/footer&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>lucide.createIcons();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const observer = new IntersectionObserver((entries) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>entries.forEach(entry =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (entry.isIntersecting) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>entry.target.classList.add('visible');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}, { threshold: 0.1 });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.animate-on-scroll').forEach(el =&gt; observer.observe(el));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const contactForm = document.getElementById('contact-form');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const formStatus = document.getElementById('form-status');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const submitBtn = document.getElementById('submit-btn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (contactForm) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>contactForm.addEventListener('submit', async (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const originalText = submitBtn.textContent;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>submitBtn.textContent = 'Sending...';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>submitBtn.disabled = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const formData = new FormData(contactForm);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const response = await fetch('https://zgnpmogdjnnhpwewavnr.supabase.co/functions/v1/contact-form-submit', {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>method: 'POST',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>headers: { 'Content-Type': 'application/json' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>body: JSON.stringify({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>projectId: '{{PROJECT_ID}}',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>name: formData.get('name'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>email: formData.get('email'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message: formData.get('message')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const data = await response.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (response.ok) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>formStatus.textContent = 'Message sent successfully!';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>formStatus.className = 'text-sm text-green-600';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>contactForm.reset();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>formStatus.textContent = data.error || 'Failed to send message.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>formStatus.className = 'text-sm text-red-600';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (error) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>formStatus.textContent = 'Network error. Please try again.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>formStatus.className = 'text-sm text-red-600';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} finally {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>submitBtn.textContent = originalText;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>submitBtn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
